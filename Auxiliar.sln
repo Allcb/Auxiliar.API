@@ -41,7 +41,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Infra.CrossCutting
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Infra.CrossCutting.Chain", "Auxiliar.Infra.CrossCutting.Chain\Auxiliar.Infra.CrossCutting.Chain.csproj", "{CDBB6EB6-990B-4F79-8F38-3DFD93883A2A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auxiliar.Infra.CrossCutting.HealthChecks", "Auxiliar.Infra.CrossCutting.HealthChecks\Auxiliar.Infra.CrossCutting.HealthChecks.csproj", "{2DFA57D2-F203-457A-9258-3C0DA6E635C6}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Infra.CrossCutting.HealthChecks", "Auxiliar.Infra.CrossCutting.HealthChecks\Auxiliar.Infra.CrossCutting.HealthChecks.csproj", "{2DFA57D2-F203-457A-9258-3C0DA6E635C6}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

@@ -101,7 +101,8 @@ namespace Auxiliar.Services.Api.Controllers
                 default:
                     _documentoValidado = _uteisAppService.ValidarCnpj(cnpj: documento);
                     break;
-            };
+            }
+            ;
 
             return Response(_documentoValidado);
         }
@@ -123,6 +124,63 @@ namespace Auxiliar.Services.Api.Controllers
                                        httpStatusCode: HttpStatusCode.BadRequest);
 
             return Response(_uteisAppService.GerarSenhaForte(quantidadeCaracteres: quantidadeCaracteres));
+        }
+
+        /// <summary>
+        /// Gerar numero Mega sena.
+        /// </summary>
+        /// <returns></returns>
+        [AllowAnonymous, HttpPost("gerar/numero-mega-sena")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
+        [ProducesResponseType(typeof(List<int>), statusCode: StatusCodes.Status200OK)]
+        [ProducesResponseType(statusCode: StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(statusCode: StatusCodes.Status500InternalServerError)]
+        public IActionResult GerarMegaSena([FromBody] List<List<int>> serieHistorica, [FromQuery] int quantidadeItemAvaliar)
+        {
+            if (!ModelState.IsValid)
+                throw new ApiException(messages: ModelState.GetAllErrorsToString(),
+                                       httpStatusCode: HttpStatusCode.BadRequest);
+
+            return Response(_uteisAppService.GerarMegaSena(serieHistorica, quantidadeItemAvaliar));
+        }
+
+        /// <summary>
+        /// Gerar numero Mega sena com IA.
+        /// </summary>
+        /// <returns></returns>
+        [AllowAnonymous, HttpPost("gerar/numero-mega-sena-IA")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
+        [ProducesResponseType(typeof(List<int>), statusCode: StatusCodes.Status200OK)]
+        [ProducesResponseType(statusCode: StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(statusCode: StatusCodes.Status500InternalServerError)]
+        public IActionResult GerarMegaSenaIA()
+        {
+            if (!ModelState.IsValid)
+                throw new ApiException(messages: ModelState.GetAllErrorsToString(),
+                                       httpStatusCode: HttpStatusCode.BadRequest);
+
+            return Response(_uteisAppService.GerarMegaSenaIA());
+        }
+
+        /// <summary>
+        /// Converter imagem para Base64 a partir de um caminho de arquivo.
+        /// </summary>
+        /// <param name="caminhoImagem"></param>
+        /// <returns></returns>
+        /// <exception cref="ApiException"></exception>
+        [AllowAnonymous, HttpPost("converter/imagem-base64")]
+        [ApiConventionMethod(typeof(DefaultApiConventions), nameof(DefaultApiConventions.Post))]
+        [ProducesResponseType(typeof(string), statusCode: StatusCodes.Status200OK)]
+        [ProducesResponseType(statusCode: StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(statusCode: StatusCodes.Status500InternalServerError)]
+        [ProducesResponseType(statusCode: StatusCodes.Status404NotFound)]
+        public IActionResult ConverterImagemParaBase64([FromBody] string caminhoImagem)
+        {
+            if (!ModelState.IsValid)
+                throw new ApiException(messages: ModelState.GetAllErrorsToString(),
+                                       httpStatusCode: HttpStatusCode.BadRequest);
+
+            return Response(_uteisAppService.ConverterImagemParaBase64(caminhoImagem));
         }
 
         #endregion POST
