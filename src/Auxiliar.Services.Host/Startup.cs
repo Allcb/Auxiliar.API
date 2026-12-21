@@ -9,6 +9,7 @@ using Auxiliar.Services.Api.Configurations;
 using ElmahCore.Mvc;
 using FluentValidation.AspNetCore;
 using HealthChecks.UI.Client;
+using Auxiliar.Application.CommandHandlers;
 using MediatR;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Http.Features;
@@ -130,7 +131,7 @@ namespace Auxiliar.Services.API
             })
             .AddInMemoryStorage();
 
-            services.AddMediatR(typeof(Startup));
+            services.AddMediatR(typeof(Startup), typeof(ExecuteWorkflowCommandHandler));
             services.AddElmah(options => options.Path = ELMAH_BASE_PATH);
             RegisterServices(services);
             RegisterSettings(services);

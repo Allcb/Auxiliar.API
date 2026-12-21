@@ -102,7 +102,6 @@ namespace Auxiliar.Services.Api.Controllers
                     _documentoValidado = _uteisAppService.ValidarCnpj(cnpj: documento);
                     break;
             }
-            ;
 
             return Response(_documentoValidado);
         }

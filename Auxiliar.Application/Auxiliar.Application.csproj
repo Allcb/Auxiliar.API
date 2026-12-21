@@ -18,6 +18,7 @@
     <ProjectReference Include="..\Auxiliar.Infra.CrossCutting.ExceptionHandler\Auxiliar.Infra.CrossCutting.ExceptionHandler.csproj" />
     <ProjectReference Include="..\Auxiliar.Infra.CrossCutting.Helpers\Auxiliar.Infra.CrossCutting.Helpers.csproj" />
     <ProjectReference Include="..\src\Auxiliar.Domain\Auxiliar.Domain.csproj" />
+    <ProjectReference Include="..\Auxiliar.Workflow\Auxiliar.Workflow\Auxiliar.Workflow.csproj" />
   </ItemGroup>
 
 </Project>

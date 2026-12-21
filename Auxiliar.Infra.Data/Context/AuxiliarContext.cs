@@ -34,6 +34,10 @@ namespace Auxiliar.Infra.Data.Context
         #region Propriedades Publicas
 
         public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
+        public DbSet<Agent> Agents { get; set; }
+        public DbSet<Execution> Executions { get; set; }
+        public DbSet<Step> Steps { get; set; }
+        public DbSet<Artifact> Artifacts { get; set; }
 
         #endregion Propriedades Publicas
 

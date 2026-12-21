@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.6.33815.320
+# Visual Studio Version 18
+VisualStudioVersion = 18.7.11925.98 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "01 - Services", "01 - Services", "{5ACD6058-085E-4AAB-B894-7D4D99F30F9E}"
 EndProject
@@ -15,7 +15,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Services.Api", "sr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Domain.Core", "Auxiliar.Domain.Core\Auxiliar.Domain.Core.csproj", "{12D2D330-E381-4FCA-9826-B8D51FCE0BE8}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04 - Infrastructure", "04 - Infrastructure", "{BA744ADE-D40F-4504-A61D-D7EDD0FF4FB8}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "05 - Infrastructure", "05 - Infrastructure", "{BA744ADE-D40F-4504-A61D-D7EDD0FF4FB8}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04.2 - CrossCutting", "04.2 - CrossCutting", "{E963E34A-748A-4E65-9B3F-A5668403DC8C}"
 EndProject
@@ -42,6 +42,12 @@ EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Infra.CrossCutting.Chain", "Auxiliar.Infra.CrossCutting.Chain\Auxiliar.Infra.CrossCutting.Chain.csproj", "{CDBB6EB6-990B-4F79-8F38-3DFD93883A2A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Auxiliar.Infra.CrossCutting.HealthChecks", "Auxiliar.Infra.CrossCutting.HealthChecks\Auxiliar.Infra.CrossCutting.HealthChecks.csproj", "{2DFA57D2-F203-457A-9258-3C0DA6E635C6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "04 - Workflow", "04 - Workflow", "{90B84C58-0F51-4736-A239-9362E29E7720}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auxiliar.Workflow", "Auxiliar.Workflow\Auxiliar.Workflow\Auxiliar.Workflow.csproj", "{EAEBF598-3926-4D16-8992-C360B92BF7C6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auxiliar.Infra.CrossCutting.LLM", "Auxiliar.Infra.CrossCutting.LLM\Auxiliar.Infra.CrossCutting.LLM\Auxiliar.Infra.CrossCutting.LLM.csproj", "{45F0255F-5F40-4B7F-AC44-D01E1022D565}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -101,6 +107,14 @@ Global
 		{2DFA57D2-F203-457A-9258-3C0DA6E635C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2DFA57D2-F203-457A-9258-3C0DA6E635C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2DFA57D2-F203-457A-9258-3C0DA6E635C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EAEBF598-3926-4D16-8992-C360B92BF7C6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EAEBF598-3926-4D16-8992-C360B92BF7C6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EAEBF598-3926-4D16-8992-C360B92BF7C6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EAEBF598-3926-4D16-8992-C360B92BF7C6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{45F0255F-5F40-4B7F-AC44-D01E1022D565}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{45F0255F-5F40-4B7F-AC44-D01E1022D565}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{45F0255F-5F40-4B7F-AC44-D01E1022D565}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{45F0255F-5F40-4B7F-AC44-D01E1022D565}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -122,6 +136,8 @@ Global
 		{40CC3B63-CD4C-437F-8EB9-D1504CCFF8B1} = {E963E34A-748A-4E65-9B3F-A5668403DC8C}
 		{CDBB6EB6-990B-4F79-8F38-3DFD93883A2A} = {E963E34A-748A-4E65-9B3F-A5668403DC8C}
 		{2DFA57D2-F203-457A-9258-3C0DA6E635C6} = {E963E34A-748A-4E65-9B3F-A5668403DC8C}
+		{EAEBF598-3926-4D16-8992-C360B92BF7C6} = {90B84C58-0F51-4736-A239-9362E29E7720}
+		{45F0255F-5F40-4B7F-AC44-D01E1022D565} = {E963E34A-748A-4E65-9B3F-A5668403DC8C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {CC3E505A-B45F-41CB-B9B2-D27B2EA271EF}

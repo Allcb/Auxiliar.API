@@ -23,11 +23,38 @@ A API oferece as seguintes funcionalidades:
 
 - Rota para criar identificadores únicos globalmente (GUIDs), essenciais para manter a integridade e unicidade dos registros em um sistema.
 
+### Geração de senha forte
+
+- Rota para gerar senhas fortes com a quantidade de caracteres desejada.
+
+### Sugestão de números da Mega-Sena
+
+- Rota que sugere números a partir de uma série histórica enviada na requisição.
+- Rota que usa ML.NET (FastTree) para sugerir números a partir de uma planilha de resultados (`F:\Atividades\Mega\resultados.xlsx`, caminho fixo no `UteisAppService`).
+
+### Conversão de imagem para Base64
+
+- Rota para converter uma imagem (caminho informado no corpo da requisição) em texto Base64.
+
+### Orquestrador de agentes de IA (em desenvolvimento)
+
+- Executa uma sequência de agentes (tabela `Agent`, por ordem) sobre um pedido do usuário. Cada agente chama uma LLM compatível com OpenAI e gera um artefato (`Artifact`), registrado como etapa (`Step`) de uma execução (`Execution`).
+- Projetos envolvidos: `Auxiliar.Workflow` (motor), `Auxiliar.Infra.CrossCutting.LLM` (cliente da LLM) e os comandos `ExecuteWorkflowCommand` e `UpdateAgentPromptCommand` em `Auxiliar.Application`.
+- Ainda não há rota exposta para o orquestrador.
+
 ## Requisitos
 
 - [ASP.NET Core 7](https://dotnet.microsoft.com/)
 - [Entity Framework](https://docs.microsoft.com/en-us/ef/)
 - [SQL Server](https://www.microsoft.com/en-us/sql-server)
+
+## Configuração da LLM (orquestrador)
+
+No `appsettings.json`, seção `GitHub`:
+
+- `BaseUrl`: endpoint compatível com OpenAI (padrão: `https://models.github.ai/inference/`).
+- `Model`: modelo a ser usado (padrão: `openai/gpt-4.1`).
+- `ApiKey`: token de acesso. Não coloque o token no arquivo versionado; prefira `dotnet user-secrets set "GitHub:ApiKey" "<token>"` ou a variável de ambiente `GitHub__ApiKey`.
 
 ## Rodando local
 
@@ -62,9 +89,17 @@ Substitua `{ambiente}` pela porta em que o aplicativo está sendo executado, exe
 
 ## Rotas da API
 
-- `HttpPost {ambiente}/api/uteis/gerar/Cpf` - Gera um CPF aleatório.
-- `HttpPost {ambiente}/api/v1/uteis/validar/documento` - Valida CPF ou CNPJ.
-- `HttpPost {ambiente}/api/v1/uteis/Guid{quantidadeGuids}` - Gera GUID conforme a quantidade desejada.
+Todas as rotas abaixo são `POST` e não exigem autenticação.
+
+| Rota | Parâmetros | Descrição |
+|---|---|---|
+| `{ambiente}/api/v1/uteis/guid?quantidadeGuids={n}` | `quantidadeGuids` (query) | Gera a quantidade desejada de GUIDs. |
+| `{ambiente}/api/v1/uteis/gerar/cpf` | - | Gera um CPF válido aleatório. |
+| `{ambiente}/api/v1/uteis/validar/documento?tipoDocumento={0\|1}` | `tipoDocumento` (0 = CPF, 1 = CNPJ) e o documento no corpo (string) | Valida CPF ou CNPJ. |
+| `{ambiente}/api/v1/uteis/gerar/senha?quantidadeCaracteres={n}` | `quantidadeCaracteres` (query) | Gera uma senha forte. |
+| `{ambiente}/api/v1/uteis/gerar/numero-mega-sena?quantidadeItemAvaliar={n}` | série histórica no corpo (`List<List<int>>`) | Sugere números da Mega-Sena com base no histórico enviado. |
+| `{ambiente}/api/v1/uteis/gerar/numero-mega-sena-IA` | - | Sugere números da Mega-Sena com ML.NET a partir da planilha de resultados. |
+| `{ambiente}/api/v1/uteis/converter/imagem-base64` | caminho da imagem no corpo (string) | Converte uma imagem para Base64. |
 
 ## Docker
 

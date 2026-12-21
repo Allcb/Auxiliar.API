@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Auxiliar.Domain.Core\Auxiliar.Domain.Core.csproj" />
+    <ProjectReference Include="..\..\Auxiliar.Infra.CrossCutting.Bus\Auxiliar.Infra.CrossCutting.Bus.csproj" />
+    <ProjectReference Include="..\..\Auxiliar.Infra.CrossCutting.LLM\Auxiliar.Infra.CrossCutting.LLM\Auxiliar.Infra.CrossCutting.LLM.csproj" />
+    <ProjectReference Include="..\..\src\Auxiliar.Domain\Auxiliar.Domain.csproj" />
+  </ItemGroup>
+
+</Project>
