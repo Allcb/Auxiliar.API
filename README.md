@@ -1,11 +1,11 @@
 # API REST AUXILIAR
-Ferramentas para Desenvolvedores em C# com .NET 7, Entity Framework, SQL Server, Swagger e docker 
+Ferramentas para Desenvolvedores em C# com .NET 10, Entity Framework, SQL Server, Swagger e docker 
 
-![.NET](https://img.shields.io/badge/.NET-7-brightgreen) ![Entity Framework](https://img.shields.io/badge/Entity%20Framework-Latest-blue) ![SQL Server](https://img.shields.io/badge/SQL%20Server-Latest-orange) ![Swagger](https://img.shields.io/badge/Swagger-green) ![Docker](https://img.shields.io/badge/Docker-blue)
+![.NET](https://img.shields.io/badge/.NET-10-brightgreen) ![Entity Framework](https://img.shields.io/badge/Entity%20Framework-Latest-blue) ![SQL Server](https://img.shields.io/badge/SQL%20Server-Latest-orange) ![Swagger](https://img.shields.io/badge/Swagger-green) ![Docker](https://img.shields.io/badge/Docker-blue)
 
  
 
-Esta é uma API REST desenvolvida em C# com o framework .NET 7, usando Entity Framework e SQL Server como banco de dados. O principal objetivo desta API é fornecer uma coleção de ferramentas úteis para desenvolvedores, facilitando tarefas comuns e recorrentes no desenvolvimento de software.
+Esta é uma API REST desenvolvida em C# com o framework .NET 10, usando Entity Framework e SQL Server como banco de dados. O principal objetivo desta API é fornecer uma coleção de ferramentas úteis para desenvolvedores, facilitando tarefas comuns e recorrentes no desenvolvimento de software.
 
 ## Funcionalidades Principais
 
@@ -44,7 +44,7 @@ A API oferece as seguintes funcionalidades:
 
 ## Requisitos
 
-- [ASP.NET Core 7](https://dotnet.microsoft.com/)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)
 - [Entity Framework](https://docs.microsoft.com/en-us/ef/)
 - [SQL Server](https://www.microsoft.com/en-us/sql-server)
 
@@ -109,13 +109,13 @@ Se preferir, você também pode executar a aplicação em um contêiner Docker. 
 
 2. Navegue até o diretório do projeto.
 
-3. Execute o seguinte comando para criar a imagem Docker:
+3. Na raiz da solution, crie a imagem e suba o contêiner:
 ```shell
-docker build -t nome-da-imagem
-docker run -d -p PORTA:PORTA nome-da-imagem
+docker build -t auxiliar-api -f src/Auxiliar.Services.Host/Dockerfile .
+docker run -d -p 8080:8080 auxiliar-api
 ```
 
-Lembre-se de substituir `PORTA` pelo número da porta que você está usando em sua aplicação e `nome-da-imagem` pelo nome da imagem Docker que deseja atribuir.
+A partir do .NET 8 as imagens oficiais escutam na porta `8080` por padrão. Troque `8080:8080` se quiser expor outra porta na sua máquina.
 
 ## Rotas HealthCheck
 
