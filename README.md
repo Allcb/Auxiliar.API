@@ -32,6 +32,16 @@ A API oferece as seguintes funcionalidades:
 - Rota que sugere números a partir de uma série histórica enviada na requisição.
 - Rota que usa ML.NET (FastTree) para sugerir números a partir de uma planilha de resultados (`F:\Atividades\Mega\resultados.xlsx`, caminho fixo no `UteisAppService`).
 
+### Filtro de JSON
+
+- Rota que recebe um **arquivo .json** (upload, com botão "Escolher arquivo" no Swagger) e os filtros `"Coluna": "Valor"`, e devolve só os itens que atendem a todos os filtros. Para aceitar mais de um valor na mesma coluna, separe por vírgula. A comparação ignora maiúsculas/minúsculas e compara números pelo valor (`"0100"` = `100`).
+- Campo `Filtros` (texto), por exemplo: `"XXXXX": "0100", "YYYYYY": "AAA,BBB"`
+- Pelo terminal:
+
+```shell
+curl -X POST "{ambiente}/api/v1/uteis/filtrar/json" -F "Arquivo=@dados.json" --form-string "Filtros=\"XXXXX\": \"0100\", \"YYYYYY\": \"AAA\""
+```
+
 ### Conversão de imagem para Base64
 
 - Rota para converter uma imagem (caminho informado no corpo da requisição) em texto Base64.
@@ -100,6 +110,7 @@ Todas as rotas abaixo são `POST` e não exigem autenticação.
 | `{ambiente}/api/v1/uteis/gerar/numero-mega-sena?quantidadeItemAvaliar={n}` | série histórica no corpo (`List<List<int>>`) | Sugere números da Mega-Sena com base no histórico enviado. |
 | `{ambiente}/api/v1/uteis/gerar/numero-mega-sena-IA` | - | Sugere números da Mega-Sena com ML.NET a partir da planilha de resultados. |
 | `{ambiente}/api/v1/uteis/converter/imagem-base64` | caminho da imagem no corpo (string) | Converte uma imagem para Base64. |
+| `{ambiente}/api/v1/uteis/filtrar/json` | `multipart/form-data`: `Arquivo` (.json) e `Filtros` (`"Coluna": "Valor"`) | Filtra a lista e devolve só os itens que atendem a todos os filtros. Valores separados por vírgula na mesma coluna funcionam como OU. |
 
 ## Docker
 

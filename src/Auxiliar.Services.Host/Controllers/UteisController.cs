@@ -1,4 +1,5 @@
-﻿using Auxiliar.Application.Interfaces;
+﻿using Auxiliar.Application.DTO;
+using Auxiliar.Application.Interfaces;
 using Auxiliar.Domain.Core.Bus;
 using Auxiliar.Domain.Core.Enum;
 using Auxiliar.Domain.Core.Notifications;
@@ -180,6 +181,31 @@ namespace Auxiliar.Services.Api.Controllers
                                        httpStatusCode: HttpStatusCode.BadRequest);
 
             return Response(_uteisAppService.ConverterImagemParaBase64(caminhoImagem));
+        }
+
+        /// <summary>
+        /// Filtrar um arquivo JSON por uma ou mais colunas.
+        /// </summary>
+        /// <remarks>
+        /// Escolha o arquivo .json (uma lista de objetos) e informe os filtros no formato "Coluna": "Valor".
+        /// Todos os filtros precisam ser atendidos. Para aceitar mais de um valor na mesma coluna, separe por vírgula.
+        ///
+        ///     "XXXXX": "0100", "YYYYYY": "AAA,BBB"
+        /// </remarks>
+        /// <param name="request">Arquivo .json e filtros</param>
+        /// <returns>Lista JSON apenas com os itens que atendem aos filtros</returns>
+        [AllowAnonymous, HttpPost("filtrar/json")]
+        [Consumes("multipart/form-data")]
+        [ProducesResponseType(typeof(object), statusCode: StatusCodes.Status200OK)]
+        [ProducesResponseType(statusCode: StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(statusCode: StatusCodes.Status500InternalServerError)]
+        public async Task<IActionResult> FiltrarJson([FromForm] FiltrarJsonRequestDTO request)
+        {
+            if (!ModelState.IsValid || request is null)
+                throw new ApiException(messages: ModelState.GetAllErrorsToString(),
+                                       httpStatusCode: HttpStatusCode.BadRequest);
+
+            return Response(await _uteisAppService.FiltrarArquivoJsonAsync(request.Arquivo, request.Filtros));
         }
 
         #endregion POST

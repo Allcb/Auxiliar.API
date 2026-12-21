@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Newtonsoft.Json.Linq;
 
 namespace Auxiliar.Application.Interfaces
 {
@@ -19,6 +20,10 @@ namespace Auxiliar.Application.Interfaces
         string GerarMegaSenaIA();
 
         string ConverterImagemParaBase64(string caminhoImagem);
+
+        JArray FiltrarJson(JToken dados, IDictionary<string, string> filtros);
+
+        Task<JArray> FiltrarArquivoJsonAsync(IFormFile arquivo, string filtros);
 
         #endregion Metodos Publicos
     }

@@ -6,6 +6,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.ML;
 using Microsoft.ML.Data;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
@@ -231,9 +233,135 @@ namespace Auxiliar.Application.Services
             return Convert.ToBase64String(bytes);
         }
 
+        /// <summary>
+        /// Filtra uma lista de objetos JSON. Todos os filtros precisam bater (E); dentro de um filtro,
+        /// valores separados por vírgula são alternativas (OU). A comparação ignora maiúsculas/minúsculas
+        /// e, quando os dois lados são números, compara numericamente ("0100" = 100).
+        /// </summary>
+        public JArray FiltrarJson(JToken dados, IDictionary<string, string> filtros)
+        {
+            if (dados is null || dados.Type == JTokenType.Null)
+                throw new ApiException(messages: "Informe o JSON a ser filtrado no campo \"dados\".", httpStatusCode: HttpStatusCode.BadRequest);
+
+            IEnumerable<JToken> _itens = dados switch
+            {
+                JArray array => array,
+                JObject objeto => new[] { objeto },
+                _ => throw new ApiException(messages: "O campo \"dados\" precisa ser uma lista de objetos ou um objeto JSON.", httpStatusCode: HttpStatusCode.BadRequest)
+            };
+
+            List<(string Coluna, string[] Valores)> _filtros = (filtros ?? new Dictionary<string, string>())
+                .Where(filtro => !string.IsNullOrWhiteSpace(filtro.Key))
+                .Select(filtro => (Coluna: filtro.Key.Trim(),
+                                   Valores: (filtro.Value ?? string.Empty).Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)))
+                .ToList();
+
+            return new JArray(_itens.OfType<JObject>()
+                                    .Where(item => _filtros.All(filtro => AtendeFiltro(item, filtro.Coluna, filtro.Valores)))
+                                    .Select(item => item.DeepClone()));
+        }
+
+        /// <summary>
+        /// Lê um arquivo .json enviado por upload e aplica os filtros (ver <see cref="FiltrarJson"/>).
+        /// </summary>
+        /// <param name="arquivo">Arquivo .json com uma lista de objetos</param>
+        /// <param name="filtros">Texto no formato "Coluna": "Valor", "Coluna2": "Valor1,Valor2" (as chaves externas são opcionais)</param>
+        public async Task<JArray> FiltrarArquivoJsonAsync(IFormFile arquivo, string filtros)
+        {
+            if (arquivo is null || arquivo.Length == 0)
+                throw new ApiException(messages: "Selecione o arquivo .json a ser filtrado.", httpStatusCode: HttpStatusCode.BadRequest);
+
+            JToken _dados;
+
+            try
+            {
+                using StreamReader _leitor = new(arquivo.OpenReadStream(), Encoding.UTF8, detectEncodingFromByteOrderMarks: true);
+                using JsonTextReader _leitorJson = new(_leitor)
+                {
+                    // Mantém datas e decimais exatamente como estão no arquivo
+                    DateParseHandling = DateParseHandling.None,
+                    FloatParseHandling = FloatParseHandling.Decimal
+                };
+
+                _dados = await JToken.ReadFromAsync(_leitorJson);
+            }
+            catch (JsonException ex)
+            {
+                throw new ApiException(messages: $"O arquivo \"{arquivo.FileName}\" não é um JSON válido: {ex.Message}", httpStatusCode: HttpStatusCode.BadRequest);
+            }
+
+            return FiltrarJson(_dados, LerFiltros(filtros));
+        }
+
         #endregion Metodos Publicos
 
         #region Metodos Privados
+
+        private static Dictionary<string, string> LerFiltros(string filtros)
+        {
+            Dictionary<string, string> _resultado = new(StringComparer.OrdinalIgnoreCase);
+
+            if (string.IsNullOrWhiteSpace(filtros))
+                return _resultado;
+
+            string _texto = filtros.Trim();
+
+            if (!_texto.StartsWith('{'))
+                _texto = $"{{{_texto}}}";
+
+            JObject _objeto;
+
+            try
+            {
+                _objeto = JObject.Parse(_texto);
+            }
+            catch (JsonException)
+            {
+                throw new ApiException(messages: "Filtros inválidos. Use o formato \"Coluna\": \"Valor\", \"Coluna2\": \"Valor1,Valor2\".", httpStatusCode: HttpStatusCode.BadRequest);
+            }
+
+            foreach (JProperty propriedade in _objeto.Properties())
+            {
+                // Aceita também lista de valores: "YYYYY": ["AAA", "BBB"]
+                _resultado[propriedade.Name] = propriedade.Value is JArray lista
+                                                   ? string.Join(",", lista.Select(valor => valor.ToString()))
+                                                   : propriedade.Value.ToString();
+            }
+
+            return _resultado;
+        }
+
+        private static bool AtendeFiltro(JObject item, string coluna, string[] valores)
+        {
+            // Procura a coluna ignorando maiúsculas/minúsculas; acessa propriedades aninhadas
+            JToken _token = item.GetValue(coluna, StringComparison.OrdinalIgnoreCase)
+                            ?? (coluna.Contains('.') ? item.SelectToken(coluna) : null);
+
+            if (_token is null)
+                return false;
+
+            // Filtro sem valor ("Coluna": "") só exige que a coluna exista
+            if (valores.Length == 0)
+                return true;
+
+            IEnumerable<JValue> _valoresItem = _token is JArray lista ? lista.OfType<JValue>() : _token is JValue valor ? new[] { valor } : Enumerable.Empty<JValue>();
+
+            return _valoresItem.Any(valorItem => valores.Any(valorFiltro => ValoresIguais(valorItem, valorFiltro)));
+        }
+
+        private static bool ValoresIguais(JValue valorItem, string valorFiltro)
+        {
+            string _textoItem = valorItem.Type == JTokenType.Null
+                                    ? "null"
+                                    : Convert.ToString(valorItem.Value, CultureInfo.InvariantCulture);
+
+            if (string.Equals(_textoItem, valorFiltro, StringComparison.OrdinalIgnoreCase))
+                return true;
+
+            return decimal.TryParse(_textoItem, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal _numeroItem)
+                   && decimal.TryParse(valorFiltro, NumberStyles.Number, CultureInfo.InvariantCulture, out decimal _numeroFiltro)
+                   && _numeroItem == _numeroFiltro;
+        }
 
         private string GerarDigitos(string novoDocumento, int[] fatorMultiplicacao)
         {
